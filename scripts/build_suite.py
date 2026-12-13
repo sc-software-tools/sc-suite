@@ -47,12 +47,13 @@ def family_bar():
 NAV = [("Apps", "index.html#apps"), ("SC Quality", "sc-quality.html"), ("Free trial", "trial.html"), ("Security", "security.html"), ("Docs", DOCS)]
 
 
-def shell(path, title, desc, body, body_class="", extra_head="", robots="index, follow", og_image="assets/img/suite-mark-512.png"):
+def shell(path, title, desc, body, body_class="", extra_head="", robots="index, follow", og_image="assets/img/suite-mark-512.png", favicon=None):
     url = SITE + path
     def a(t, u):
         ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
         return f'<a href="{u}"{ext}>{E(t)}</a>'
     nav = "".join(a(t, u) for t, u in NAV)
+    icon_links = (f'<link rel="icon" href="/{favicon}" type="image/svg+xml">' if favicon else '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + chr(10) + '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">')
     apps = "".join(f'<li><a href="{x["page"]}">{E(x["name"])}</a></li>' for x in APPS)
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -65,8 +66,7 @@ def shell(path, title, desc, body, body_class="", extra_head="", robots="index, 
 <meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+{icon_links}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SC Engineering Suite">
@@ -219,7 +219,7 @@ def page_app(a):
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>{E(a["name"])} FAQ</h2></div></div>{faq_html(a["faq"])}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The rest of the suite</p><h2>Works well with</h2></div></div><div class="ste-grid ste-grid--3">{others}</div></div></section>'''
     head = ld(ORG, sw_ld(a), faq_ld(a["faq"]), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SC Engineering Suite", "item": SITE}, {"@type": "ListItem", "position": 2, "name": a["name"], "item": SITE + a["page"]}]})
-    return shell(a["page"], f"{a['name']} for Jira: {a['kicker']} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"])
+    return shell(a["page"], f"{a['name']} for Jira: {a['kicker']} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"], favicon=a["icon"])
 
 
 def page_hero(eyebrow, h1, lead, extra=""):
