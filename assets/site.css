@@ -1,0 +1,96 @@
+/* suite.scsoftwarehq.com: SC Engineering Suite. Shared design system in sc.css; this file adds the suite's colours,
+   app cards, the workflow strip, trial band, comparison table and phone layout. */
+.ste { --brand: #14b8a6; --brand-ink: #04211e; --glow-a: 20, 184, 166; --glow-b: 14, 165, 233; --glow-c: 139, 92, 246; }
+@media (prefers-color-scheme: light) { .ste { --brand: #0e7c7b; --brand-ink: #ffffff; } }
+.ste .eyebrow { background: linear-gradient(90deg, #14b8a6, #0ea5e9 40%, #8b5cf6 75%, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ste .hero::before { background: radial-gradient(40% 50% at 18% 30%, rgba(20,184,166,.24), transparent 70%), radial-gradient(35% 45% at 82% 20%, rgba(14,165,233,.2), transparent 70%), radial-gradient(30% 40% at 60% 85%, rgba(139,92,246,.18), transparent 70%); }
+.ste-hero--app::before { background: radial-gradient(45% 55% at 15% 25%, rgba(var(--app), .28), transparent 70%), radial-gradient(40% 50% at 85% 15%, rgba(14,165,233,.14), transparent 70%), radial-gradient(30% 40% at 60% 85%, rgba(139,92,246,.12), transparent 70%) !important; }
+.ste-hero h1 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.2rem); letter-spacing: -.035em; }
+.ste-hero h1 em { font-style: normal; background: linear-gradient(90deg, #14b8a6, #0ea5e9 45%, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ste-app-eyebrow { display: inline-flex; align-items: center; gap: 10px; -webkit-text-fill-color: currentColor; color: rgb(var(--app)) !important; background: none !important; }
+.ste-app-eyebrow img { border-radius: 8px; }
+.ste-shot { margin: 0; border-radius: calc(var(--radius) + 6px); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(var(--app, 20, 184, 166), .18); background: var(--surface); }
+.ste-shot img { display: block; width: 100%; height: auto; }
+/* App cards */
+.ste-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.ste-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ste-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ste-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: var(--sp-2); border-radius: calc(var(--radius) + 2px); text-decoration: none; color: var(--text);
+  background: linear-gradient(165deg, rgba(var(--app), .16), transparent 55%), color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line-2); backdrop-filter: blur(8px); transition: transform .25s, border-color .25s, box-shadow .25s; min-width: 0; }
+.ste-card::after { content: ""; position: absolute; right: -30%; bottom: -45%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(rgba(var(--app), .26), transparent 70%); pointer-events: none; }
+.ste-card:hover { transform: translateY(-5px); border-color: rgba(var(--app), .7); box-shadow: 0 22px 56px rgba(var(--app), .2); }
+.ste-card__top { display: flex; align-items: center; gap: 14px; }
+.ste-card__top img { flex: none; border-radius: 14px; box-shadow: 0 10px 24px rgba(var(--app), .3); }
+.ste-card__top b { display: block; font-size: var(--fs-2); line-height: 1.2; }
+.ste-card__top small { display: block; margin-top: 3px; color: rgb(var(--app)); font-weight: 700; font-size: var(--fs-0); }
+.ste-card__line { color: var(--text-2); flex: 1; }
+.ste-card__go { font-weight: 800; display: inline-flex; gap: 8px; align-items: center; min-height: 32px; }
+.ste-card__go::after { content: "\2192"; transition: transform .2s; }
+.ste-card:hover .ste-card__go::after { transform: translateX(4px); }
+/* Workflow strip */
+.ste-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); counter-reset: f; }
+.ste-flow li { position: relative; counter-increment: f; }
+.ste-flow li a { display: flex; gap: 14px; align-items: flex-start; height: 100%; padding: var(--sp-2); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid rgb(var(--app)); text-decoration: none; color: var(--text); }
+.ste-flow li a::before { content: counter(f); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(var(--app), .18); color: rgb(var(--app)); font-weight: 800; font-size: 14px; }
+.ste-flow img { display: none; }
+.ste-flow b { display: block; margin-bottom: 4px; }
+.ste-flow span { color: var(--text-2); }
+/* Trial band */
+.ste-band { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-radius: calc(var(--radius) + 6px); border: 1px solid var(--line-2);
+  background: radial-gradient(70% 120% at 0% 0%, rgba(20,184,166,.18), transparent 60%), radial-gradient(70% 120% at 100% 100%, rgba(139,92,246,.18), transparent 60%), var(--surface); }
+.ste-band h2 { margin: 6px 0 10px; }
+.ste-band p { margin: 0; color: var(--text-2); }
+.ste-band__ctas { display: flex; flex-direction: column; gap: 12px; }
+.ste-band__ctas .btn { justify-content: center; text-align: center; }
+/* Problem statement */
+.ste-problem { max-width: 900px; }
+.ste-problem__text { font-size: clamp(1.15rem, 1rem + .7vw, 1.55rem); line-height: 1.5; color: var(--text); margin: 8px 0 0; }
+/* Gallery */
+.ste-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--sp-2); }
+.ste-gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--surface); }
+.ste-gallery img { display: block; width: 100%; height: auto; }
+.ste-gallery figcaption { padding: 12px 16px; color: var(--text-2); font-size: var(--fs-0); }
+/* Who it's for */
+.ste-who { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--sp-3); align-items: center; }
+.ste-who__list { flex-direction: column; align-items: flex-start; font-size: var(--fs-1); }
+.ste-who__cta { display: flex; flex-direction: column; gap: 12px; }
+.ste-who__cta .btn { justify-content: center; }
+.ste-doclist { margin: 12px 0 0; padding-left: 1.2em; }
+.ste-doclist li { margin: 6px 0; }
+/* Steps */
+.ste-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); counter-reset: s; }
+.ste-steps li { counter-increment: s; padding: var(--sp-2); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.ste-steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(20,184,166,.16); color: var(--brand); font-weight: 800; margin-bottom: 6px; }
+.ste-steps span { color: var(--text-2); }
+.ste-steps--doc { grid-template-columns: 1fr; margin: 12px 0 24px; }
+.ste-steps--doc li { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.ste-steps--doc li::before { margin: 0; }
+.ste-trial-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--sp-2); }
+.ste-trial-links .btn { display: inline-flex; align-items: center; gap: 8px; }
+.ste-trial-links img { border-radius: 6px; }
+/* Comparison table */
+.ste-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line-2); }
+.ste-table { width: 100%; border-collapse: collapse; min-width: 640px; background: var(--surface); }
+.ste-table th, .ste-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.ste-table thead th { font-size: var(--fs-0); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+.ste-table thead th:nth-child(2) { color: var(--brand); }
+.ste-table tbody th { width: 22%; }
+.ste-table td:nth-child(2) { background: rgba(20,184,166,.06); }
+.ste-note { color: var(--text-2); font-size: var(--fs-0); margin-top: 12px; }
+/* Tablet and phone */
+@media (max-width: 1080px) { .ste-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ste-flow, .ste-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .ste-band, .ste-who { grid-template-columns: minmax(0, 1fr); } .ste-grid--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .ste-grid, .ste-grid--2, .ste-flow, .ste-steps { grid-template-columns: minmax(0, 1fr); }
+  .ste-band { padding: var(--sp-2); }
+  .ste-table-wrap { overflow: visible; border: 0; }
+  .ste-table { min-width: 0; background: none; }
+  .ste-table thead { display: none; }
+  .ste-table tr { display: block; margin-bottom: 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .ste-table tbody th, .ste-table td { display: block; width: auto; border: 0; }
+  .ste-table tbody th { padding-bottom: 4px; font-size: var(--fs-1); }
+  .ste-table td::before { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 2px; }
+  .ste-table td:nth-child(2)::before { content: "SC Quality"; color: var(--brand); }
+  .ste-table td:nth-child(3)::before { content: "Repository-style tools"; }
+}
+@media (max-width: 640px) { .ste .logo { white-space: nowrap; font-size: 1rem; } .ste .logo small { display: none; } }

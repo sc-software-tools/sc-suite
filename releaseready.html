@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SC ReleaseReady for Jira: go or no-go for every jira release | SC Engineering Suite</title>
+<meta name="description" content="A checklist for every Jira release, automatic checks from Jira, evidence and approvals per criterion, and a signed decision that is sealed so nobody can qu">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://suite.scsoftwarehq.com/releaseready.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC ReleaseReady for Jira: go or no-go for every jira release | SC Engineering Suite">
+<meta property="og:description" content="A checklist for every Jira release, automatic checks from Jira, evidence and approvals per criterion, and a signed decision that is sealed so nobody can qu">
+<meta property="og:url" content="https://suite.scsoftwarehq.com/releaseready.html">
+<meta property="og:image" content="https://suite.scsoftwarehq.com/assets/img/release-readiness/release.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/sc.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://scsoftwarehq.com/#org","name":"SC Software","url":"https://scsoftwarehq.com/"},{"@type":"SoftwareApplication","name":"SC ReleaseReady for Jira","applicationCategory":"BusinessApplication","operatingSystem":"Jira Cloud (web)","description":"A checklist for every Jira release, automatic checks from Jira, evidence and approvals per criterion, and a signed decision that is sealed so nobody can quietly change it later.","url":"https://suite.scsoftwarehq.com/releaseready.html","image":"https://suite.scsoftwarehq.com/assets/img/release-readiness/release.png","publisher":{"@id":"https://scsoftwarehq.com/#org"},"offers":{"@type":"Offer","url":"https://marketplace.atlassian.com/apps/3540447097?hosting=cloud&tab=overview&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=schema","availability":"https://schema.org/InStock","description":"30-day free trial on the Atlassian Marketplace"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it need SC Quality?","acceptedAnswer":{"@type":"Answer","text":"No. It works on its own; when SC Quality is installed it adds the testing summary as an automatic check."}},{"@type":"Question","name":"Can decisions be edited later?","acceptedAnswer":{"@type":"Answer","text":"No. Each signed decision is sealed and chained, so a later change is detected rather than hidden."}},{"@type":"Question","name":"What does it change in Jira?","acceptedAnswer":{"@type":"Answer","text":"Nothing. It reads Jira and Confluence as the signed-in user."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SC Engineering Suite","item":"https://suite.scsoftwarehq.com/"},{"@type":"ListItem","position":2,"name":"SC ReleaseReady","item":"https://suite.scsoftwarehq.com/releaseready.html"}]}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d86223512b7c4da28629d92f74abe2d7"}'></script>
+</head>
+<body class="ste app">
+<style id="sc-family-css">.sc-family{background:rgba(0,0,0,.28);border-bottom:1px solid rgba(255,255,255,.06);font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;position:relative;z-index:60}.sc-family__in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none}.sc-family__in::-webkit-scrollbar{display:none}.sc-family a{flex:none;display:inline-flex;align-items:center;min-height:30px;padding:0 10px;color:rgba(203,213,225,.62);text-decoration:none!important;white-space:nowrap;position:relative;transition:color .15s}.sc-family a:hover{color:#fff}.sc-family a[aria-current]{color:#fff}.sc-family a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:1px;background:currentColor;opacity:.7}.sc-family .sc-family__home{margin-right:auto;padding-left:0;font-weight:700;color:rgba(255,255,255,.8)}.sc-family__dot{width:6px;height:6px;margin-right:7px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#0ea5e9,#8b5cf6,#f59e0b)}.sc-family .sc-family__home[aria-current]::after{left:13px;right:0}@media (max-width:640px){.sc-family a{min-height:34px;padding:0 8px;font-size:12.5px}}@media print{.sc-family{display:none}}</style>
+<nav class="sc-family" aria-label="SC Software sites"><div class="sc-family__in"><a href="https://scsoftwarehq.com/" class="sc-family__home"><span class="sc-family__dot" aria-hidden="true"></span>SC Software</a><a href="https://apps.scsoftwarehq.com/">Apps</a><a href="https://games.scsoftwarehq.com/">Games</a><a href="https://suite.scsoftwarehq.com/" aria-current="page">Jira apps</a></div></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">SC Engineering Suite <small>for Jira</small></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#apps">Apps</a><a href="sc-quality.html">SC Quality</a><a href="trial.html">Free trial</a><a href="security.html">Security</a><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Docs</a></nav>
+    <details class="menu"><summary>Menu <span aria-hidden="true">&#9776;</span></summary><nav class="menu-panel" aria-label="Main"><a href="index.html#apps">Apps</a><a href="sc-quality.html">SC Quality</a><a href="trial.html">Free trial</a><a href="security.html">Security</a><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Docs</a><a href="compare.html">Compare</a><a href="guides.html">Guides</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="hero ste-hero ste-hero--app" style="--app: 139, 92, 246"><div class="wrap hero-grid">
+  <div><p class="eyebrow ste-app-eyebrow"><img src="assets/img/release-readiness-icon.svg" alt="" width="28" height="28">SC ReleaseReady for Jira</p>
+  <h1>A clear go or no-go, with a sealed decision record.</h1>
+  <p class="lead">A checklist for every Jira release, automatic checks from Jira, evidence and approvals per criterion, and a signed decision that is sealed so nobody can quietly change it later.</p>
+  <div class="hero-ctas"><a class="btn btn--primary" href="https://marketplace.atlassian.com/apps/3540447097?hosting=cloud&tab=overview&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=releaseready-hero" target="_blank" rel="noopener">Start a free trial</a><a class="btn btn--ghost" href="https://docs.scsoftwarehq.com/release-readiness/" target="_blank" rel="noopener">Read the docs</a></div>
+  <ul class="trust"><li>30-day free trial</li><li>Runs on Atlassian</li><li>Billed through Atlassian</li></ul></div>
+  <figure class="ste-shot"><img src="assets/img/release-readiness/release.png" alt="A release page asking &quot;Ready to deploy to production?&quot; with the verdict Not ready, 9 of 10 criteria satisfied and one blocker waiting for business sign-off. Synthetic demo data." width="1600" height="1000"></figure>
+</div></section>
+<section class="section"><div class="wrap ste-problem"><p class="eyebrow">The problem</p><p class="ste-problem__text">Before a release, someone pulls together the open work, test results, known issues and approvals from several tools and conversations. The decision ends up in a chat thread, and later nobody can see what was known at the time.</p></div></section>
+<section class="section" style="--app: 139, 92, 246"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">What it does</p><h2>Everything you need, nothing you have to maintain</h2></div></div>
+  <div class="p-features"><div class="p-feature"><h3>A checklist per release</h3><p>Templates for a standard release, a major release with a change advisory board, or a hotfix. Project admins can copy and edit them.</p></div><div class="p-feature"><h3>Automatic checks from Jira</h3><p>All issues done, blocking links across projects, deployments where Jira records them, and SC Quality&#x27;s testing summary when it is installed.</p></div><div class="p-feature"><h3>Evidence per criterion</h3><p>Attach evidence to each item, including Confluence pages that are checked to exist.</p></div><div class="p-feature"><h3>Waivers and approvals</h3><p>Waivers with reasons, approvals by named roles, and a second person where the template asks for one.</p></div><div class="p-feature"><h3>Go is locked until ready</h3><p>Go is unavailable while the release is not ready. Each signed decision is sealed with SHA-256 and chained to the one before.</p></div><div class="p-feature"><h3>Governance report</h3><p>Every release decision across projects, as CSV or a printable record.</p></div></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="ste-gallery"><figure><img src="assets/img/release-readiness/gonogo.png" alt="The go or no-go decision. Synthetic demo data." loading="lazy" width="1600" height="1000"><figcaption>The go or no-go decision</figcaption></figure><figure><img src="assets/img/release-readiness/governance.png" alt="Governance across releases. Synthetic demo data." loading="lazy" width="1600" height="1000"><figcaption>Governance across releases</figcaption></figure></div></div></section>
+<section class="section"><div class="wrap ste-who" style="--app: 139, 92, 246"><div><p class="eyebrow">Who it is for</p><h2>Made for</h2><ul class="trust ste-who__list"><li>Release and change managers</li><li>Teams with a change advisory board</li><li>Anyone who has to explain a release decision afterwards</li></ul></div>
+  <div class="ste-who__cta"><a class="btn btn--primary" href="https://marketplace.atlassian.com/apps/3540447097?hosting=cloud&tab=overview&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=releaseready-who" target="_blank" rel="noopener">Try SC ReleaseReady free</a><a class="btn btn--ghost" href="https://marketplace.atlassian.com/apps/3540447097?hosting=cloud&tab=pricing&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=releaseready-pricing" target="_blank" rel="noopener">See pricing on the Marketplace</a></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Built for Atlassian</p><h2>Safe to install, easy to approve</h2><p><a href="security.html">Read how the apps handle data and security</a>.</p></div></div><div class="values"><div class="value"><i aria-hidden="true">&#9729;</i><b>Runs on Atlassian</b><p>Built on Atlassian Forge. Screens, logic and storage run on Atlassian&#x27;s platform, and the apps make no calls outside it.</p></div><div class="value"><i aria-hidden="true">&#128274;</i><b>Permissions follow Jira</b><p>People see only what Jira lets them browse. Roles come from Jira permissions, not a second user list.</p></div><div class="value"><i aria-hidden="true">&#9878;</i><b>Records you can trust</b><p>Release decisions, reports and evidence packs are sealed, so a change made outside the app shows up.</p></div><div class="value"><i aria-hidden="true">&#9993;</i><b>Support from the maker</b><p>Email the person who built the apps and get a real answer, with an SLA for business hours.</p></div></div></div></section>
+<section class="section"><div class="wrap"><div class="ste-band">
+  <div><p class="eyebrow">Try before you buy</p><h2>30 days free. Longer for an evaluation.</h2>
+  <p>Every app has a 30-day free trial on the Atlassian Marketplace with nothing switched off. Running a tender or a security review that needs longer? Ask us and we will approve an extended evaluation.</p></div>
+  <div class="ste-band__ctas"><a class="btn btn--primary" href="https://marketplace.atlassian.com/apps/3540447097?hosting=cloud&tab=overview&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=releaseready-band" target="_blank" rel="noopener">Start a free trial on the Atlassian Marketplace</a><a class="btn btn--ghost" href="mailto:support@scsoftwarehq.com?subject=Extended%20evaluation%20request&body=Hi%20SC%20Software%2C%0A%0AWe%20are%20evaluating%20your%20Jira%20apps%20and%20would%20like%20an%20extended%20trial.%0A%0ACompany%3A%0AApps%20%28SC%20Quality%20/%20DeliveryLens%20/%20ReleaseReady%20/%20AuditBinder%29%3A%0AAtlassian%20site%20%28yoursite.atlassian.net%29%3A%0AApproximate%20number%20of%20users%3A%0AHow%20long%20you%20need%3A%0AAnything%20else%20%28security%20questionnaire%2C%20procurement%2C%20tender%20deadline%29%3A%0A%0AThanks%2C%0A">Ask for an extended evaluation</a></div>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>SC ReleaseReady FAQ</h2></div></div><div class="faq"><details><summary>Does it need SC Quality?</summary><div class="answer"><p>No. It works on its own; when SC Quality is installed it adds the testing summary as an automatic check.</p></div></details><details><summary>Can decisions be edited later?</summary><div class="answer"><p>No. Each signed decision is sealed and chained, so a later change is detected rather than hidden.</p></div></details><details><summary>What does it change in Jira?</summary><div class="answer"><p>Nothing. It reads Jira and Confluence as the signed-in user.</p></div></details></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The rest of the suite</p><h2>Works well with</h2></div></div><div class="ste-grid ste-grid--3"><a class="ste-card" style="--app: 20, 184, 166" href="sc-quality.html">
+  <span class="ste-card__top"><img src="assets/img/sc-quality/icon.svg" alt="" width="52" height="52"><span><b>SC Quality</b><small>Test management inside Jira</small></span></span>
+  <span class="ste-card__line">Test in the story. The reports work themselves out.</span>
+  <span class="ste-card__go">See SC Quality</span>
+</a><a class="ste-card" style="--app: 14, 165, 233" href="deliverylens.html">
+  <span class="ste-card__top"><img src="assets/img/delivery-insight-icon.svg" alt="" width="52" height="52"><span><b>SC DeliveryLens</b><small>Flow metrics for Jira teams</small></span></span>
+  <span class="ste-card__line">See where work waits, and what to change.</span>
+  <span class="ste-card__go">See SC DeliveryLens</span>
+</a><a class="ste-card" style="--app: 249, 115, 22" href="auditbinder.html">
+  <span class="ste-card__top"><img src="assets/img/audit-evidence-icon.svg" alt="" width="52" height="52"><span><b>SC AuditBinder</b><small>Audit evidence packs from Jira</small></span></span>
+  <span class="ste-card__line">Evidence packs that show what is missing first.</span>
+  <span class="ste-card__go">See SC AuditBinder</span>
+</a></div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">SC Engineering Suite</a><p>Apps for Jira Cloud that run entirely on Atlassian. Made in the UK by SC Software, an Atlassian Marketplace Partner.</p></div>
+      <div><h4>Apps</h4><ul><li><a href="sc-quality.html">SC Quality</a></li><li><a href="deliverylens.html">SC DeliveryLens</a></li><li><a href="releaseready.html">SC ReleaseReady</a></li><li><a href="auditbinder.html">SC AuditBinder</a></li></ul></div>
+      <div><h4>Buying</h4><ul><li><a href="trial.html">Free trial and evaluation</a></li><li><a href="security.html">Security and trust</a></li><li><a href="compare.html">Compare</a></li><li><a href="guides.html">Guides</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Documentation</a></li><li><a href="mailto:support@scsoftwarehq.com?subject=SC%20Engineering%20Suite%20question">Email support</a></li><li><a href="mailto:security@scsoftwarehq.com?subject=Security%20report">Report a security issue</a></li><li><a href="https://scsoftwarehq.com/privacy/">Privacy</a></li></ul></div>
+    </div>
+    <p class="legal-line">&copy; 2026 SC Software, a trading name of Martin Wright, United Kingdom. Atlassian, Jira and Confluence are trademarks of Atlassian. SC Software is an Atlassian Marketplace Partner and is not otherwise affiliated with or endorsed by Atlassian.</p>
+  </div>
+</footer>
+<script src="/assets/sc.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SC Quality vs Zephyr and Xray: test management for Jira compared</title>
+<meta name="description" content="An honest comparison of SC Quality&#x27;s story-based test management with repository-style Jira test tools such as Zephyr and Xray.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://suite.scsoftwarehq.com/compare.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC Quality vs Zephyr and Xray: test management for Jira compared">
+<meta property="og:description" content="An honest comparison of SC Quality&#x27;s story-based test management with repository-style Jira test tools such as Zephyr and Xray.">
+<meta property="og:url" content="https://suite.scsoftwarehq.com/compare.html">
+<meta property="og:image" content="https://suite.scsoftwarehq.com/assets/img/suite-mark-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/sc.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://scsoftwarehq.com/#org","name":"SC Software","url":"https://scsoftwarehq.com/"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d86223512b7c4da28629d92f74abe2d7"}'></script>
+</head>
+<body class="ste doc-page">
+<style id="sc-family-css">.sc-family{background:rgba(0,0,0,.28);border-bottom:1px solid rgba(255,255,255,.06);font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;position:relative;z-index:60}.sc-family__in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none}.sc-family__in::-webkit-scrollbar{display:none}.sc-family a{flex:none;display:inline-flex;align-items:center;min-height:30px;padding:0 10px;color:rgba(203,213,225,.62);text-decoration:none!important;white-space:nowrap;position:relative;transition:color .15s}.sc-family a:hover{color:#fff}.sc-family a[aria-current]{color:#fff}.sc-family a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:1px;background:currentColor;opacity:.7}.sc-family .sc-family__home{margin-right:auto;padding-left:0;font-weight:700;color:rgba(255,255,255,.8)}.sc-family__dot{width:6px;height:6px;margin-right:7px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#0ea5e9,#8b5cf6,#f59e0b)}.sc-family .sc-family__home[aria-current]::after{left:13px;right:0}@media (max-width:640px){.sc-family a{min-height:34px;padding:0 8px;font-size:12.5px}}@media print{.sc-family{display:none}}</style>
+<nav class="sc-family" aria-label="SC Software sites"><div class="sc-family__in"><a href="https://scsoftwarehq.com/" class="sc-family__home"><span class="sc-family__dot" aria-hidden="true"></span>SC Software</a><a href="https://apps.scsoftwarehq.com/">Apps</a><a href="https://games.scsoftwarehq.com/">Games</a><a href="https://suite.scsoftwarehq.com/" aria-current="page">Jira apps</a></div></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">SC Engineering Suite <small>for Jira</small></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#apps">Apps</a><a href="sc-quality.html">SC Quality</a><a href="trial.html">Free trial</a><a href="security.html">Security</a><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Docs</a></nav>
+    <details class="menu"><summary>Menu <span aria-hidden="true">&#9776;</span></summary><nav class="menu-panel" aria-label="Main"><a href="index.html#apps">Apps</a><a href="sc-quality.html">SC Quality</a><a href="trial.html">Free trial</a><a href="security.html">Security</a><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Docs</a><a href="compare.html">Compare</a><a href="guides.html">Guides</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Compare</p><h1>SC Quality compared with repository-style test tools</h1><p class="lead">Zephyr and Xray are established, capable test management tools for Jira. SC Quality takes a different approach: testing on the story, with reports worked out for you. Here is an honest comparison of the approaches so you can choose what fits.</p></div></section>
+<section class="section"><div class="wrap"><div class="ste-table-wrap"><table class="ste-table"><thead><tr><th scope="col"></th><th scope="col">SC Quality</th><th scope="col">Repository-style tools (for example Zephyr, Xray)</th></tr></thead><tbody><tr><th scope="row">Where testing lives</th><td>On the Jira story: acceptance criteria, tests, runs and evidence</td><td>Usually in separate test issues, plans, cycles and folders</td></tr><tr><th scope="row">Setup</th><td>No new issue types, fields, plans or cycles</td><td>Often needs test issue types, schemes or project configuration</td></tr><tr><th scope="row">Test completion report</th><td>Worked out automatically for a story, sprint, release, epic or any JQL</td><td>Built from test executions and cycles, often with dashboards</td></tr><tr><th scope="row">Evidence</th><td>Saved as Jira attachments under your site&#x27;s permissions</td><td>Varies by tool</td></tr><tr><th scope="row">Where data is processed</th><td>Entirely on Atlassian Forge, no outside calls</td><td>Varies; some tools use their own cloud services</td></tr><tr><th scope="row">Moving from another tool</th><td>Import from Xray, Zephyr and TestRail exports, Excel, Word or CSV</td><td>-</td></tr></tbody></table></div>
+<p class="ste-note">Based on each approach in general. Features of other products change; check their current documentation. Zephyr and Xray are trademarks of their respective owners.</p></div></section>
+<section class="section"><div class="wrap"><div class="p-features">
+  <div class="p-feature"><h3>Choose SC Quality if</h3><p>You want testing to stay on the story, a test completion report without building one, and a tool that runs entirely on Atlassian with nothing extra to configure.</p></div>
+  <div class="p-feature"><h3>Choose a repository-style tool if</h3><p>You need large, separately managed test repositories with formal plans and cycles across many teams, and you are happy to maintain that structure.</p></div>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="ste-band"><div><p class="eyebrow">Switching</p><h2>Bring your tests with you</h2><p>Import Xray, Zephyr or TestRail exports and run both side by side during a free trial.</p></div>
+<div class="ste-band__ctas"><a class="btn btn--primary" href="https://marketplace.atlassian.com/apps/1223151593?hosting=cloud&tab=overview&utm_source=suite.scsoftwarehq.com&utm_medium=website&utm_campaign=compare" target="_blank" rel="noopener">Try SC Quality free</a><a class="btn btn--ghost" href="https://docs.scsoftwarehq.com/sc-quality/migration/" target="_blank" rel="noopener">Read the migration guide</a></div></div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">SC Engineering Suite</a><p>Apps for Jira Cloud that run entirely on Atlassian. Made in the UK by SC Software, an Atlassian Marketplace Partner.</p></div>
+      <div><h4>Apps</h4><ul><li><a href="sc-quality.html">SC Quality</a></li><li><a href="deliverylens.html">SC DeliveryLens</a></li><li><a href="releaseready.html">SC ReleaseReady</a></li><li><a href="auditbinder.html">SC AuditBinder</a></li></ul></div>
+      <div><h4>Buying</h4><ul><li><a href="trial.html">Free trial and evaluation</a></li><li><a href="security.html">Security and trust</a></li><li><a href="compare.html">Compare</a></li><li><a href="guides.html">Guides</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="https://docs.scsoftwarehq.com/" target="_blank" rel="noopener">Documentation</a></li><li><a href="mailto:support@scsoftwarehq.com?subject=SC%20Engineering%20Suite%20question">Email support</a></li><li><a href="mailto:security@scsoftwarehq.com?subject=Security%20report">Report a security issue</a></li><li><a href="https://scsoftwarehq.com/privacy/">Privacy</a></li></ul></div>
+    </div>
+    <p class="legal-line">&copy; 2026 SC Software, a trading name of Martin Wright, United Kingdom. Atlassian, Jira and Confluence are trademarks of Atlassian. SC Software is an Atlassian Marketplace Partner and is not otherwise affiliated with or endorsed by Atlassian.</p>
+  </div>
+</footer>
+<script src="/assets/sc.js?v=1"></script>
+</body>
+</html>

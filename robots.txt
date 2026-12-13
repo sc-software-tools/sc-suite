@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suite.scsoftwarehq.com/sitemap.xml
