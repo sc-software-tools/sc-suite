@@ -15,12 +15,15 @@ from suite_data import APPS, DOCS, GUIDES, MKT, SECURITY, SITE, SUPPORT, VALUES 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
-V = "1"
+V = "2"
 TODAY = datetime.date.today().isoformat()
 FAMILY = [("home", "https://scsoftwarehq.com/", "SC Software"), ("apps", "https://apps.scsoftwarehq.com/", "Apps"),
           ("games", "https://games.scsoftwarehq.com/", "Games"), ("suite", SITE, "Jira apps")]
 FAMILY_CSS = open(os.path.join(ROOT, "content", "family.css"), encoding="utf-8").read().strip()
 BY_ID = {a["id"]: a for a in APPS}
+# Each app page glows in its own colours across the whole page: main colour, a light tint and a deep shade.
+GLOW = {"sc-quality": ("20, 184, 166", "94, 234, 212", "14, 124, 123"), "deliverylens": ("14, 165, 233", "125, 211, 252", "30, 64, 175"),
+        "releaseready": ("139, 92, 246", "196, 181, 253", "91, 33, 182"), "auditbinder": ("249, 115, 22", "253, 186, 116", "194, 65, 12")}
 
 
 def mkt(app, where, tab="overview"):
@@ -47,7 +50,7 @@ def family_bar():
 NAV = [("Apps", "index.html#apps"), ("SC Quality", "sc-quality.html"), ("Free trial", "trial.html"), ("Security", "security.html"), ("Docs", DOCS)]
 
 
-def shell(path, title, desc, body, body_class="", extra_head="", robots="index, follow", og_image="assets/img/suite-mark-512.png", favicon=None):
+def shell(path, title, desc, body, body_class="", extra_head="", robots="index, follow", og_image="assets/img/suite-mark-512.png", favicon=None, body_style=""):
     url = SITE + path
     def a(t, u):
         ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
@@ -80,7 +83,7 @@ def shell(path, title, desc, body, body_class="", extra_head="", robots="index, 
 {extra_head}
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "d86223512b7c4da28629d92f74abe2d7"}}'></script>
 </head>
-<body class="ste {body_class}">
+<body class="ste {body_class}"{(' style="' + body_style + '"') if body_style else ""}>
 {family_bar()}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
@@ -190,6 +193,11 @@ def page_home():
                  body, "home", head)
 
 
+def app_style(a):
+    g1, g2, g3 = GLOW[a["id"]]
+    return f"--app: {a['rgb']}; --glow-a: {g1}; --glow-b: {g2}; --glow-c: {g3}; --brand: rgb({g1}); --brand-ink: {'#ffffff' if a['id'] == 'releaseready' else '#0b0f17'}"
+
+
 def page_app(a):
     feats = "".join(f'<div class="p-feature"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in a["features"])
     gal = "".join(f'<figure><img src="{s}" alt="{E(c)}. Synthetic demo data." loading="lazy" width="1600" height="1000"><figcaption>{E(c)}</figcaption></figure>' for s, c in a["gallery"])
@@ -219,7 +227,7 @@ def page_app(a):
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>{E(a["name"])} FAQ</h2></div></div>{faq_html(a["faq"])}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The rest of the suite</p><h2>Works well with</h2></div></div><div class="ste-grid ste-grid--3">{others}</div></div></section>'''
     head = ld(ORG, sw_ld(a), faq_ld(a["faq"]), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SC Engineering Suite", "item": SITE}, {"@type": "ListItem", "position": 2, "name": a["name"], "item": SITE + a["page"]}]})
-    return shell(a["page"], f"{a['name']} for Jira: {a['kicker']} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"], favicon=a["icon"])
+    return shell(a["page"], f"{a['name']} for Jira: {a['kicker']} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"], favicon=a["icon"], body_style=app_style(a))
 
 
 def page_hero(eyebrow, h1, lead, extra=""):

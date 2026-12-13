@@ -94,3 +94,8 @@
   .ste-table td:nth-child(3)::before { content: "Repository-style tools"; }
 }
 @media (max-width: 640px) { .ste .logo { white-space: nowrap; font-size: 1rem; } .ste .logo small { display: none; } }
+/* App pages: everything picks up the app's own colours (set on <body> by the generator). */
+.ste.app .eyebrow { background: linear-gradient(90deg, rgb(var(--glow-a)), rgb(var(--glow-b))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ste.app .value i { background: rgba(var(--app), .16); color: rgb(var(--app)); }
+.ste.app .ste-band { background: radial-gradient(70% 120% at 0% 0%, rgba(var(--glow-a), .2), transparent 60%), radial-gradient(70% 120% at 100% 100%, rgba(var(--glow-c), .22), transparent 60%), var(--surface); }
+.ste.app .faq summary::after { color: rgb(var(--app)); }
