@@ -223,7 +223,7 @@ def page_app(a):
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>{E(a["name"])} FAQ</h2></div></div>{faq_html(a["faq"])}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The rest of the suite</p><h2>Works well with</h2></div></div><div class="ste-grid ste-grid--3">{others}</div></div></section>'''
     head = ld(ORG, sw_ld(a), faq_ld(a["faq"]), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SC Engineering Suite", "item": SITE}, {"@type": "ListItem", "position": 2, "name": a["name"], "item": SITE + a["page"]}]})
-    return shell(a["page"], f"{a['name']} for Jira: {a['kicker'].lower()} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"])
+    return shell(a["page"], f"{a['name']} for Jira: {a['kicker']} | SC Engineering Suite", a["pitch"][:155], body, "app", head, og_image=a["shot"])
 
 
 def page_hero(eyebrow, h1, lead, extra=""):
