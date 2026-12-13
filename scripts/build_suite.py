@@ -33,10 +33,6 @@ def mail(to, subject, body=""):
     return f"mailto:{to}?{q}"
 
 
-EVAL_BODY = ("Hi SC Software,\n\nWe are evaluating your Jira apps and would like an extended trial.\n\n"
-             "Company:\nApps (SC Quality / DeliveryLens / ReleaseReady / AuditBinder):\nAtlassian site (yoursite.atlassian.net):\n"
-             "Approximate number of users:\nHow long you need:\nAnything else (security questionnaire, procurement, tender deadline):\n\nThanks,\n")
-
 
 def family_bar():
     links = []
@@ -102,7 +98,7 @@ def shell(path, title, desc, body, body_class="", extra_head="", robots="index, 
     <div class="foot-grid">
       <div><a class="logo" href="/"><img src="/favicon.svg" alt="" width="32" height="32">SC Engineering Suite</a><p>Apps for Jira Cloud that run entirely on Atlassian. Made in the UK by SC Software, an Atlassian Marketplace Partner.</p></div>
       <div><h4>Apps</h4><ul>{apps}</ul></div>
-      <div><h4>Buying</h4><ul><li><a href="trial.html">Free trial and evaluation</a></li><li><a href="security.html">Security and trust</a></li><li><a href="compare.html">Compare</a></li><li><a href="guides.html">Guides</a></li></ul></div>
+      <div><h4>Buying</h4><ul><li><a href="trial.html">Free trial</a></li><li><a href="security.html">Security and trust</a></li><li><a href="compare.html">Compare</a></li><li><a href="guides.html">Guides</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="{DOCS}" target="_blank" rel="noopener">Documentation</a></li><li><a href="{mail(SUPPORT, 'SC Engineering Suite question')}">Email support</a></li><li><a href="{mail(SECURITY, 'Security report')}">Report a security issue</a></li><li><a href="https://scsoftwarehq.com/privacy/">Privacy</a></li></ul></div>
     </div>
     <p class="legal-line">&copy; 2026 SC Software, a trading name of Martin Wright, United Kingdom. Atlassian, Jira and Confluence are trademarks of Atlassian. SC Software is an Atlassian Marketplace Partner and is not otherwise affiliated with or endorsed by Atlassian.</p>
@@ -149,9 +145,9 @@ def trial_band(where, app=None):
     else:
         primary = f'<a class="btn btn--primary" href="index.html#apps">Choose an app and start a free trial</a>'
     return f'''<section class="section"><div class="wrap"><div class="ste-band">
-  <div><p class="eyebrow">Try before you buy</p><h2>30 days free. Longer for an evaluation.</h2>
-  <p>Every app has a 30-day free trial on the Atlassian Marketplace with nothing switched off. Running a tender or a security review that needs longer? Ask us and we will approve an extended evaluation.</p></div>
-  <div class="ste-band__ctas">{primary}<a class="btn btn--ghost" href="{mail(SUPPORT, 'Extended evaluation request', EVAL_BODY)}">Ask for an extended evaluation</a></div>
+  <div><p class="eyebrow">Try before you buy</p><h2>Try it free for 30 days.</h2>
+  <p>Every app has a 30-day free trial on the Atlassian Marketplace with nothing switched off. Start it in a minute from the listing, and only pay if you keep it.</p></div>
+  <div class="ste-band__ctas">{primary}<a class="btn btn--ghost" href="trial.html">How the free trial works</a></div>
 </div></div></section>'''
 
 
@@ -163,7 +159,7 @@ def page_home():
                    for a, s in zip(APPS, ["Test every story and know when it is done", "See where work waits and what to change", "Decide go or no-go with a sealed record", "Hand auditors evidence, gaps first"]))
     faq = [("Do the apps work together?", "Yes, and each also works on its own. When SC Quality is installed, DeliveryLens, ReleaseReady and AuditBinder can show its testing summary as context or as an automatic check."),
            ("Where is our data stored?", "In your own Atlassian site. All four apps run on Atlassian Forge and make no calls outside Atlassian."),
-           ("How do we buy?", "Through the Atlassian Marketplace, billed by Atlassian with the rest of your subscription. Every app has a 30-day free trial, and we can approve a longer evaluation."),
+           ("How do we buy?", "Through the Atlassian Marketplace, billed by Atlassian with the rest of your subscription. Every app has a 30-day free trial."),
            ("Is there support?", "Yes, from the developer, by email, with a published service level agreement.")]
     body = f'''<section class="hero ste-hero"><div class="wrap hero-grid">
   <div><p class="eyebrow">Apps for Jira Cloud &middot; Run on Atlassian</p>
@@ -236,21 +232,15 @@ def page_trial():
     st = "".join(f'<li><b>{E(t)}</b><span>{E(d)}</span></li>' for t, d in steps)
     links = "".join(f'<a class="btn btn--ghost" href="{mkt(a, "trial-page")}" target="_blank" rel="noopener"><img src="{a["icon"]}" alt="" width="22" height="22"> {E(a["name"])}</a>' for a in APPS)
     faq = [("How long is the free trial?", "30 days, through the Atlassian Marketplace. A Jira site admin starts it from the app's listing or from Jira's app manager."),
-           ("Can we have longer to evaluate?", "Yes. For tenders, security reviews and pilots we approve extended evaluations. Email us with your Atlassian site address and how long you need; we send written approval and Atlassian extends the trial on your site."),
            ("Is anything limited during the trial?", "No. Every feature works. If the trial ends without a subscription, everything you created stays readable and exportable; only editing and new data pause."),
            ("Can you fill in our security questionnaire?", "Yes. We complete vendor security questionnaires and can share our data processing agreement and service level agreement. See the security page for the basics."),
            ("How is billing handled?", "Atlassian bills you with the rest of your subscription, monthly or annually, so there is no new supplier to set up. Pricing is on each Marketplace listing."),
-           ("Do you offer discounts?", "Atlassian's academic, community and open source discounts apply. For larger teams or a tender, ask us; we can issue a promotion code for your organisation.")]
-    body = page_hero("Free trial and evaluation", "Try every app free. Evaluate properly.",
-                     "Each app has a 30-day free trial on the Atlassian Marketplace with nothing held back. If your organisation needs longer, for a tender, a pilot or a security review, we will approve an extended evaluation.") + f'''
+           ("Do you offer discounts?", "Atlassian's academic, community and open source discounts apply. Pricing is on each Marketplace listing.")]
+    body = page_hero("Free trial", "Try every app free for 30 days.",
+                     "Each app has a 30-day free trial on the Atlassian Marketplace with nothing held back. Pick an app below to start.") + f'''
 <section class="section"><div class="wrap"><ol class="ste-steps">{st}</ol><div class="ste-trial-links">{links}</div></div></section>
-<section class="section"><div class="wrap"><div class="ste-band">
-  <div><p class="eyebrow">Buying for a company</p><h2>Running a tender or a pilot?</h2>
-  <p>Tell us your Atlassian site, the apps and how long you need. We will approve an extended evaluation, answer your security questionnaire and help with procurement paperwork.</p></div>
-  <div class="ste-band__ctas"><a class="btn btn--primary" href="{mail(SUPPORT, 'Extended evaluation request', EVAL_BODY)}">Email us for an extended evaluation</a><a class="btn btn--ghost" href="security.html">Security and trust</a></div>
-</div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>Trials, evaluations and buying</h2></div></div>{faq_html(faq)}</div></section>'''
-    return shell("trial.html", "Free trial and extended evaluation | SC Engineering Suite", "Every SC Engineering Suite app has a 30-day free trial on the Atlassian Marketplace. Extended evaluations for tenders, pilots and security reviews on request.", body, "doc-page", ld(ORG, faq_ld(faq)))
+<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Questions</p><h2>Free trial and buying</h2></div></div>{faq_html(faq)}</div></section>'''
+    return shell("trial.html", "Free trial | SC Engineering Suite", "Every SC Engineering Suite app has a 30-day free trial on the Atlassian Marketplace, with every feature switched on.", body, "doc-page", ld(ORG, faq_ld(faq)))
 
 
 def page_security():
